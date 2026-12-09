@@ -5,3 +5,5 @@ tfidf_baseline.npz
 .ipynb_checkpoints/
 __pycache__/
 transformer_runs/
+# The model downloaded to run demo/ locally (270 MB, it lives on Hugging Face)
+/final_model.pt

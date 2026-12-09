@@ -11,6 +11,9 @@ is a fine-tuned multi-task DistilBERT. Three notebooks, run in this order from t
 | `2_baseline.ipynb` | The baseline, a TF-IDF logistic regression: is a product on the EU Common High Priority list? Runs in about 2 minutes. | `tfidf_baseline.npz`, `data/baseline_scores.csv` |
 | `3_distilbert_finetuning.ipynb` | Fine-tunes a multi-task DistilBERT and compares it with the TF-IDF baseline. Needs a GPU: about 9.5 hours on a Kaggle T4 (its results are visible on GitHub without running it). | `transformer_runs/` (`final_model.pt`, `config.json`, per-row scores) |
 
+**Live demo:** https://evellee-sanctioned-goods-detection.hf.space, the app in [`demo/`](demo/) running the fine-tuned
+DistilBERT on a Hugging Face Space (see [Live demo](#live-demo-demo) below).
+
 ## Getting the files
 
 The repository holds the raw data and the code; files the notebooks create are not stored (`data/combined.csv`,
@@ -93,3 +96,13 @@ big for GitHub.
 * **Other thresholds:** `model/thresholds.csv` gives, for every threshold from 0.01 to 0.99, how many of the 1,103
   listed test products are caught and how many false alarms there are (DistilBERT, test set). Its 0.47 row gives
   the same result as 0.468: 764 caught, 300 false alarms.
+
+## Live demo (`demo/`)
+
+**https://evellee-sanctioned-goods-detection.hf.space** (works on phones too)
+
+"Checkpoint 50", an AI customs officer: type any product description and the fine-tuned DistilBERT (from Hugging Face,
+threshold 0.468) decides whether it is on the EU Common High Priority list, with the model's top HS chapter and heading
+guesses. It can also load real products from the test set or Lithuanian customs rulings, and has a "Smuggle challenge"
+tab. The `demo/` folder is exactly what runs on the Hugging Face Space (Docker); [`demo/README.md`](demo/README.md)
+lists the files and how to run the demo on your own computer.
